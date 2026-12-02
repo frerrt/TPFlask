@@ -16,7 +16,7 @@ PAR_PAGE = 20
 def accueil():
     """Page d'accueil."""
     # TODO 1b : Pour l'instant, retournez simplement du HTML avec le mot RoueLibre dans un <h1>. À l'étape 4, vous passerez à render_template("accueil.html", nb_stations=..., nb_trajets=...).
-    return "TODO 1b : à écrire", 501
+    return "<h1>RoueLibre</h1>"
 
 
 @bp.get("/stations")

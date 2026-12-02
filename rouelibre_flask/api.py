@@ -16,22 +16,42 @@ bp = Blueprint("api", __name__)
 def sante():
     """Vérifie que l'API répond."""
     # TODO 1a : Retournez un dictionnaire {"statut": "ok", "heure": <date et heure du moment>} (datetime.now().strftime). Flask le transforme en JSON.
-    return erreur(501, "TODO 1a : à écrire")
+    return {"statut": "ok", "heure": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),}
 
 
 @bp.get("/stations")
 def liste_stations():
     """Liste des stations (filtre facultatif : ?arrondissement=11)."""
-    # TODO 2a : Lisez ?arrondissement avec request.args.get(..., type=int), construisez un select(Station) (filtré si besoin) et retournez jsonify([s.en_dict() ...]).
-    return erreur(501, "TODO 2a : à écrire")
+    session = get_session()
+    arrondissement = request.args.get("arrondissement", type=int)
 
+    requete = select(Station).order_by(Station.id)
+    if arrondissement is not None:
+        requete = requete.where(Station.arrondissement == arrondissement)
+
+    stations = session.scalars(requete).all()
+    return jsonify([s.en_dict() for s in stations])
 
 @bp.get("/stations/<int:id>")
 def detail_station(id):
     """Détail d'une station, avec son nombre de départs et d'arrivées."""
-    # TODO 2b : Station inconnue : return erreur(404, ...). Sinon : jsonify({**station.en_dict(), "nb_departs": ..., "nb_arrivees": ...}) avec func.count().
-    return erreur(501, "TODO 2b : à écrire")
+    session = get_session()
+    station = session.get(Station, id)
+    if station is None:
+        return erreur(404, "Station introuvable")
 
+    nb_departs = session.scalar(
+        select(func.count()).select_from(Trajet).where(Trajet.station_depart == id)
+    )
+    nb_arrivees = session.scalar(
+        select(func.count()).select_from(Trajet).where(Trajet.station_arrivee == id)
+    )
+
+    return jsonify({
+        **station.en_dict(),
+        "nb_departs": nb_departs,
+        "nb_arrivees": nb_arrivees,
+    })
 
 @bp.get("/trajets")
 def liste_trajets():
