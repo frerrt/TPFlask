@@ -1,5 +1,27 @@
 {% extends "base.html" %}
 {% block titre %}{{ station.nom }}{% endblock %}
 {% block contenu %}
-  {# TODO 4g : Page de détail : nom, arrondissement, capacité, nombre de départs et d'arrivées, liste des derniers départs, lien de retour. #}
+  <h1>{{ station.nom }}</h1>
+  <p>{{ station.arrondissement }}e arrondissement · capacité : {{ station.capacite }}</p>
+  <p><strong>{{ departs }}</strong> départs · <strong>{{ arrivees }}</strong> arrivées</p>
+
+  <h2>Derniers départs</h2>
+  {% if derniers %}
+    <table>
+      <thead><tr><th>Arrivée</th><th>Type</th><th>Durée</th><th>Début</th></tr></thead>
+      <tbody>
+        {% for trajet in derniers %}
+          <tr>
+            <td>{{ trajet.arrivee.nom }}</td>
+            <td>{{ trajet.type_velo }}</td>
+            <td>{{ trajet.duree_min }} min</td>
+            <td>{{ trajet.debut }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Aucun départ enregistré.</p>
+  {% endif %}
+  <p><a href="{{ url_for('pages.liste_stations') }}">Retour aux stations</a></p>
 {% endblock %}

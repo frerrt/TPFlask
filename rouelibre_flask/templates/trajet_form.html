@@ -10,5 +10,34 @@
     </div>
   {% endif %}
 
-  {# TODO 6b : Le formulaire : method="post", deux <select> de stations (name=station_depart et station_arrivee), un <select> de type_velo, un <input type="number" name="duree_min">, un <input type="datetime-local" name="debut">, un bouton. Ré-affichez la saisie avec saisie.get(...). #}
+  <form method="post">
+    <label for="station_depart">Station de départ</label>
+    <select id="station_depart" name="station_depart">
+      {% for station in stations %}
+        <option value="{{ station.id }}" {% if saisie.get('station_depart')|string == station.id|string %}selected{% endif %}>{{ station.nom }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="station_arrivee">Station d'arrivée</label>
+    <select id="station_arrivee" name="station_arrivee">
+      {% for station in stations %}
+        <option value="{{ station.id }}" {% if saisie.get('station_arrivee')|string == station.id|string %}selected{% endif %}>{{ station.nom }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="type_velo">Type de vélo</label>
+    <select id="type_velo" name="type_velo">
+      {% for type in types %}
+        <option value="{{ type }}" {% if saisie.get('type_velo') == type %}selected{% endif %}>{{ type }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="duree_min">Durée (minutes)</label>
+    <input id="duree_min" type="number" name="duree_min" value="{{ saisie.get('duree_min', '') }}">
+
+    <label for="debut">Début</label>
+    <input id="debut" type="datetime-local" name="debut" value="{{ saisie.get('debut', '') }}">
+
+    <button type="submit">Enregistrer</button>
+  </form>
 {% endblock %}

@@ -7,10 +7,20 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  {# TODO 4d : Barre de navigation : <nav> avec un lien url_for(...) vers l'accueil, les stations, les trajets, le formulaire de nouveau trajet et le tableau de bord. #}
+  <nav>
+    <a class="marque" href="{{ url_for('pages.accueil') }}">RoueLibre</a>
+    <a href="{{ url_for('pages.liste_stations') }}">Stations</a>
+    <a href="{{ url_for('pages.liste_trajets') }}">Trajets</a>
+    <a href="{{ url_for('pages.nouveau_trajet') }}">Nouveau trajet</a>
+    <a href="{{ url_for('pages.tableau_de_bord') }}">Tableau de bord</a>
+  </nav>
 
   <main>
-    {# TODO 6c : Affichez les messages flash : get_flashed_messages(with_categories=true) dans une boucle. #}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for categorie, message in messages %}
+        <div class="flash {{ categorie }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
 
     {% block contenu %}{% endblock %}
   </main>

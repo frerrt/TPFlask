@@ -14,5 +14,20 @@
     <noscript><button>Filtrer</button></noscript>
   </form>
 
-  {# TODO 4e : Tableau des stations : une ligne <tr> par station (boucle {% for %}), avec un lien vers la page de détail (url_for('pages.detail_station', id=s.id)). Prévoyez le cas {% else %} (aucune station). #}
+  <table>
+    <thead>
+      <tr><th>Nom</th><th>Arrondissement</th><th>Capacité</th></tr>
+    </thead>
+    <tbody>
+      {% for station in stations %}
+        <tr>
+          <td><a href="{{ url_for('pages.detail_station', id=station.id) }}">{{ station.nom }}</a></td>
+          <td>{{ station.arrondissement }}</td>
+          <td>{{ station.capacite }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="3">Aucune station.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
 {% endblock %}

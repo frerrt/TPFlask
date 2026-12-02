@@ -30,5 +30,51 @@ def _normaliser_date(texte):
 
 def valider_trajet(donnees, session):
     """Valide un trajet. Renvoie (valeurs, erreurs) : on rapporte TOUTES les erreurs d'un coup."""
-    # TODO 5b : Ecrivez la validation : stations existantes et différentes, type_velo dans TYPES_VELO, duree_min entre 1 et 240, debut facultatif au format AAAA-MM-JJ HH:MM:SS. Rapportez TOUTES les erreurs d'un coup. Renvoyez (valeurs, erreurs). Les fonctions _entier et _normaliser_date sont déjà écrites.
-    return {}, ["TODO 5b : à écrire"]
+    erreurs = []
+    if donnees is None:
+        donnees = {}
+    elif not isinstance(donnees, dict):
+        return {}, ["Les données doivent être un objet JSON"]
+
+    depart = _entier(donnees.get("station_depart"))
+    arrivee = _entier(donnees.get("station_arrivee"))
+    duree = _entier(donnees.get("duree_min"))
+    type_velo = donnees.get("type_velo")
+
+    if depart is None:
+        erreurs.append("Station de départ invalide")
+    elif session.get(Station, depart) is None:
+        erreurs.append("Station de départ inconnue")
+
+    if arrivee is None:
+        erreurs.append("Station d'arrivée invalide")
+    elif session.get(Station, arrivee) is None:
+        erreurs.append("Station d'arrivée inconnue")
+
+    if depart is not None and arrivee is not None and depart == arrivee:
+        erreurs.append("Les stations de départ et d'arrivée doivent être différentes")
+
+    if type_velo not in TYPES_VELO:
+        erreurs.append("Type de vélo invalide")
+
+    if duree is None or duree < 1 or duree > 240:
+        erreurs.append("Durée invalide")
+
+    debut = donnees.get("debut")
+    debut_normalise = None
+    if debut in (None, ""):
+        debut_normalise = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    else:
+        try:
+            debut_normalise = _normaliser_date(str(debut))
+        except (TypeError, ValueError):
+            erreurs.append("Date de début invalide")
+
+    valeurs = {
+        "station_depart": depart,
+        "station_arrivee": arrivee,
+        "type_velo": type_velo,
+        "duree_min": duree,
+        "debut": debut_normalise,
+    }
+    return valeurs, erreurs

@@ -11,5 +11,28 @@
     {% endfor %}
   </p>
 
-  {# TODO 4f : Tableau des trajets (boucle {% for %}) puis la pagination : liens Précédente / Suivante (url_for avec page=...) et le texte « Page X / Y ». #}
+  <table>
+    <thead><tr><th>Départ</th><th>Arrivée</th><th>Type</th><th>Durée</th><th>Début</th></tr></thead>
+    <tbody>
+      {% for trajet in trajets %}
+        <tr>
+          <td>{{ trajet.depart.nom }}</td>
+          <td>{{ trajet.arrivee.nom }}</td>
+          <td>{{ trajet.type_velo }}</td>
+          <td>{{ trajet.duree_min }} min</td>
+          <td>{{ trajet.debut }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    {% if page > 1 %}
+      <a href="{{ url_for('pages.liste_trajets', page=page-1, type_velo=type_velo) }}">Précédente</a>
+    {% endif %}
+    <strong>Page {{ page }} / {{ nb_pages }}</strong>
+    {% if page < nb_pages %}
+      <a href="{{ url_for('pages.liste_trajets', page=page+1, type_velo=type_velo) }}">Suivante</a>
+    {% endif %}
+  </div>
 {% endblock %}

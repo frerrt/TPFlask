@@ -27,6 +27,21 @@
       });
     });
 
-    {# TODO 8e : Ajoutez les deux graphiques manquants en vous inspirant du modèle ci-dessus : charger("/api/stats/par-heure") (type line, canvas graph-heure) et charger("/api/stats/top-stations?n=5") (type bar, options indexAxis "y", canvas graph-stations). #}
+    charger("/api/stats/par-heure").then(d => {
+      new Chart(document.getElementById("graph-heure"), {
+        type: "line",
+        data: {labels: d.map(x => x.heure),
+               datasets: [{label: "Nombre de trajets", data: d.map(x => x.nb)}]}
+      });
+    });
+
+    charger("/api/stats/top-stations?n=5").then(d => {
+      new Chart(document.getElementById("graph-stations"), {
+        type: "bar",
+        data: {labels: d.map(x => x.nom),
+               datasets: [{label: "Nombre de départs", data: d.map(x => x.nb_departs)}]},
+        options: {indexAxis: "y"}
+      });
+    });
   </script>
 {% endblock %}

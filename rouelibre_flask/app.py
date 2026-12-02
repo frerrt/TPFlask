@@ -29,8 +29,24 @@ def enregistrer_erreurs(app):
     def pour_api():
         return request.path.startswith("/api")
 
-    # TODO 7a : Gestionnaires 404 et 405 : JSON {"erreur": ..., "code": ...} si request.path commence par /api (utilisez pour_api()), sinon render_template("404.html") avec le bon code.
-    pass
+    @app.errorhandler(404)
+    def erreur_404(e):
+        if pour_api():
+            return jsonify(erreur="Ressource introuvable", code=404), 404
+        return render_template("404.html", message="Page introuvable (404)"), 404
 
-    # TODO 7b : Gestionnaire 500 : écrivez le détail dans les logs (app.logger.error(..., exc_info=e.original_exception)) et renvoyez une réponse GÉNÉRIQUE : jamais la trace Python au client.
-    pass
+    @app.errorhandler(405)
+    def erreur_405(e):
+        if pour_api():
+            return jsonify(erreur="Méthode non autorisée", code=405), 405
+        return render_template("404.html", message="Méthode non autorisée (405)"), 405
+
+    @app.errorhandler(500)
+    def erreur_500(e):
+        app.logger.error(
+            "Erreur interne du serveur",
+            exc_info=getattr(e, "original_exception", e),
+        )
+        if pour_api():
+            return jsonify(erreur="Erreur interne du serveur", code=500), 500
+        return render_template("404.html", message="Erreur interne du serveur (500)"), 500

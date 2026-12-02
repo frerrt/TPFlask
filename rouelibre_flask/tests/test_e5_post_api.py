@@ -31,3 +31,10 @@ def test_e5_corps_illisible_400(client):
     assert r.status_code == 400
     r = client.post("/api/trajets", data="{}", content_type="text/plain")
     assert r.status_code == 400
+    r = client.post("/api/trajets", data='{"station_depart": 1}')
+    assert r.status_code == 400
+
+    r = client.post("/api/trajets", json=[])
+    assert r.status_code == 422
+    assert r.json["erreur"] == "Données invalides"
+    assert r.json["details"]

@@ -14,7 +14,7 @@ def test_e6_post_valide_redirige_et_flash(client):
     assert r.status_code == 302
     assert r.headers["Location"].endswith("/trajets")
     suite = client.get(r.headers["Location"])
-    assert "Trajet n°3001 créé" in suite.text            # le message flash s'affiche une fois
+    assert 'class="flash succes">Trajet n°3001 créé.' in suite.text
     assert "Trajet n°3001 créé" not in client.get("/trajets").text
 
 
