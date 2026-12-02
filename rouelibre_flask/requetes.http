@@ -1,0 +1,59 @@
+### Extension « REST Client » : cliquez sur « Send Request » au-dessus d'une requête.
+### Adaptez le port si vous lancez Flask avec --port 5001.
+@base = http://127.0.0.1:5000
+
+### 1 · Santé
+GET {{base}}/api/sante
+
+### 2 · Liste des stations, puis filtre, puis une station, puis une station inconnue (404)
+GET {{base}}/api/stations
+
+###
+GET {{base}}/api/stations?arrondissement=11
+
+###
+GET {{base}}/api/stations/4
+
+###
+GET {{base}}/api/stations/999
+
+### 3 · Trajets : pagination, filtre, paramètre invalide (400)
+GET {{base}}/api/trajets?limit=5&offset=10
+
+###
+GET {{base}}/api/trajets?type_velo=électrique&limit=3
+
+###
+GET {{base}}/api/trajets?limit=abc
+
+###
+GET {{base}}/api/trajets/2
+
+### 5 · Créer un trajet : valide (201)
+POST {{base}}/api/trajets
+Content-Type: application/json
+
+{"station_depart": 1, "station_arrivee": 2, "type_velo": "électrique", "duree_min": 14}
+
+### 5 · Créer un trajet : invalide (422, toutes les erreurs d'un coup)
+POST {{base}}/api/trajets
+Content-Type: application/json
+
+{"station_depart": 99, "station_arrivee": 99, "type_velo": "trottinette", "duree_min": -3}
+
+### 5 · Sans en-tête Content-Type (400)
+POST {{base}}/api/trajets
+
+{"station_depart": 1}
+
+### 7 · Documentation automatique de l'API
+GET {{base}}/api
+
+### 8 · Statistiques
+GET {{base}}/api/stats/par-type
+
+###
+GET {{base}}/api/stats/par-heure
+
+###
+GET {{base}}/api/stats/top-stations?n=5

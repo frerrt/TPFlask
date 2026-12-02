@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titre %}Tableau de bord{% endblock %}
+{% block contenu %}
+  <h1>Tableau de bord</h1>
+  <div class="grille">
+    <section><h2>Trajets par type de vélo</h2><canvas id="graph-type"></canvas></section>
+    <section><h2>Trajets par heure</h2><canvas id="graph-heure"></canvas></section>
+    <section><h2>Top 5 des stations de départ</h2><canvas id="graph-stations"></canvas></section>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='chart.umd.js') }}"></script>
+  <script>
+    // Le navigateur appelle NOTRE API, puis Chart.js dessine.
+    async function charger(url) {
+      const reponse = await fetch(url);
+      if (!reponse.ok) throw new Error(url + " a répondu " + reponse.status);
+      return reponse.json();
+    }
+
+    // Graphique FOURNI comme modèle : trajets par type de vélo
+    charger("/api/stats/par-type").then(d => {
+      new Chart(document.getElementById("graph-type"), {
+        type: "bar",
+        data: {labels: d.map(x => x.type_velo),
+               datasets: [{label: "Nombre de trajets", data: d.map(x => x.nb)}]}
+      });
+    });
+
+    {# TODO 8e : Ajoutez les deux graphiques manquants en vous inspirant du modèle ci-dessus : charger("/api/stats/par-heure") (type line, canvas graph-heure) et charger("/api/stats/top-stations?n=5") (type bar, options indexAxis "y", canvas graph-stations). #}
+  </script>
+{% endblock %}

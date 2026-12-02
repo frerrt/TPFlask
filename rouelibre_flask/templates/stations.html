@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titre %}Stations{% endblock %}
+{% block contenu %}
+  <h1>Stations</h1>
+
+  <form method="get" class="filtre">
+    <label for="arr">Arrondissement</label>
+    <select name="arrondissement" id="arr" onchange="this.form.submit()">
+      <option value="">Tous</option>
+      {% for a in arrondissements %}
+        <option value="{{ a }}" {% if a == choisi %}selected{% endif %}>{{ a }}e</option>
+      {% endfor %}
+    </select>
+    <noscript><button>Filtrer</button></noscript>
+  </form>
+
+  {# TODO 4e : Tableau des stations : une ligne <tr> par station (boucle {% for %}), avec un lien vers la page de détail (url_for('pages.detail_station', id=s.id)). Prévoyez le cas {% else %} (aucune station). #}
+{% endblock %}

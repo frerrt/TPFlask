@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titre %}Nouveau trajet{% endblock %}
+{% block contenu %}
+  <h1>Nouveau trajet</h1>
+
+  {% if erreurs %}
+    <div class="erreurs">
+      <p>Le trajet n'a pas été enregistré :</p>
+      <ul>{% for e in erreurs %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+
+  {# TODO 6b : Le formulaire : method="post", deux <select> de stations (name=station_depart et station_arrivee), un <select> de type_velo, un <input type="number" name="duree_min">, un <input type="datetime-local" name="debut">, un bouton. Ré-affichez la saisie avec saisie.get(...). #}
+{% endblock %}

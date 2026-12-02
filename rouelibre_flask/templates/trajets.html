@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titre %}Trajets{% endblock %}
+{% block contenu %}
+  <h1>Trajets <small>({{ total }})</small></h1>
+
+  <p class="filtre">
+    Type :
+    <a href="{{ url_for('pages.liste_trajets') }}" {% if not type_velo %}class="actif"{% endif %}>tous</a>
+    {% for t in types %}
+      · <a href="{{ url_for('pages.liste_trajets', type_velo=t) }}" {% if t == type_velo %}class="actif"{% endif %}>{{ t }}</a>
+    {% endfor %}
+  </p>
+
+  {# TODO 4f : Tableau des trajets (boucle {% for %}) puis la pagination : liens Précédente / Suivante (url_for avec page=...) et le texte « Page X / Y ». #}
+{% endblock %}

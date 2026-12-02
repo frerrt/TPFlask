@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}RoueLibre{% endblock %} · RoueLibre</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {# TODO 4d : Barre de navigation : <nav> avec un lien url_for(...) vers l'accueil, les stations, les trajets, le formulaire de nouveau trajet et le tableau de bord. #}
+
+  <main>
+    {# TODO 6c : Affichez les messages flash : get_flashed_messages(with_categories=true) dans une boucle. #}
+
+    {% block contenu %}{% endblock %}
+  </main>
+
+  <footer>RoueLibre · TP Flask · données fictives</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

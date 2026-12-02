@@ -1,0 +1,21 @@
+id,nom,arrondissement,capacite
+1,Gare du Nord,10,40
+2,Montparnasse,14,36
+3,Nation,12,32
+4,Châtelet,1,45
+5,Bastille,11,34
+6,République,3,30
+7,Gare de Lyon,12,38
+8,Opéra,9,28
+9,Trocadéro,16,24
+10,Place d'Italie,13,26
+11,Belleville,20,22
+12,Oberkampf,11,24
+13,Saint-Lazare,8,34
+14,Louvre,1,30
+15,Luxembourg,6,26
+16,Denfert-Rochereau,14,24
+17,Gare de l'Est,10,30
+18,Buttes-Chaumont,19,20
+19,Montmartre,18,22
+20,Bercy,12,28
